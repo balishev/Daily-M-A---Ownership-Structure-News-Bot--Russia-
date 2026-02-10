@@ -1,0 +1,31 @@
+version: "3.9"
+services:
+  ma-bot:
+    build: .
+    container_name: ma-bot
+    volumes:
+      - ./data:/app/data
+      - ./config.json:/app/config.json:ro
+      - ./keywords.json:/app/keywords.json:ro
+      - ./logs:/app/logs
+    ports:
+      - "8080:8080"  # для health-check, если включен
+    environment:
+      - GIGACHAT_API_KEY=${GIGACHAT_API_KEY}
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID}
+      - MA_BOT_CONFIG=/app/config.json
+      # Переменные для переопределения конфигурации (опционально)
+      - HEALTHCHECK_ENABLED=${HEALTHCHECK_ENABLED:-false}
+      - SCHEDULER_ENABLED=${SCHEDULER_ENABLED:-true}
+    command: ["scheduler"]  # по умолчанию запускаем планировщик, если нужно
+    # Если требуется единоразовый запуск, можно изменить command на ["full"]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]  # если healthcheck включен
+      # Если healthcheck отключён, используем простую проверку процесса
+      # Для упрощения используем встроенный healthcheck из Dockerfile
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped

@@ -1,0 +1,14 @@
+# Основные зависимости для работы бота
+aiohttp==3.9.5
+feedparser==6.0.11
+python-dotenv==1.0.1
+tzdata==2025.1
+json-repair==0.3.1
+apscheduler==3.10.4
+croniter==2.0.1
+
+# Дополнительные зависимости (встроенные в Python, но указаны для ясности)
+# sqlite3, json, logging, html, re, hashlib, etc.
+
+# Примечание: Для работы с GigaChat требуется только aiohttp,
+# OAuth-токен получается через предоставленные ключи.

@@ -1,0 +1,72 @@
+# Игнорируемые файлы в Docker контексте
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+env.bak/
+venv.bak/
+.pytest_cache/
+.mypy_cache/
+
+# Логи и данные
+*.log
+logs/
+data/
+debug_logs/
+*.sqlite3
+*.sqlite3-*
+*.lock
+
+# Конфигурация окружения
+.env
+.env.local
+.env.*.local
+.secrets
+
+# Тесты и отладка
+test_*.py
+debug_*.py
+analyze_*.py
+check_*.py
+
+# Системные файлы
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Документация (опционально)
+docs/_build/
+
+# Временные файлы
+tmp/
+temp/
+
+# Исходники (не нужно копировать, если не требуется)
+plans/
+scripts/  # кроме необходимых скриптов, но мы копируем весь проект
+tests/
+
+# Большие файлы
+*.zip
+*.tar.gz
+*.tgz
+
+# Исключения (не игнорировать)
+!scripts/start_prod.sh
+!scripts/backup.sh
+!scripts/update.sh
+!requirements.txt
+!config.json
+!keywords.json
+!README.md
+!DEPLOYMENT.md
+!CONFIGURATION.md
+!CHANGELOG.md
